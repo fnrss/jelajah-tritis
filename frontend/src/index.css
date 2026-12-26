@@ -1,0 +1,123 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    background-color: #fdfcf9;
+    color: #261a14;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: 'Lora', Georgia, serif;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-forest-700 px-6 py-3 text-sm font-semibold text-cream-50 shadow-soft transition-all duration-200 hover:bg-forest-800 hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-forest-500 focus:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed disabled:transform-none;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-forest-700/25 bg-white/90 px-6 py-3 text-sm font-semibold text-forest-900 shadow-sm transition-all duration-200 hover:bg-forest-50 hover:border-forest-700/50 focus:outline-none focus:ring-2 focus:ring-forest-500 focus:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+
+  .btn-earth {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-earth-700 px-6 py-3 text-sm font-semibold text-cream-50 shadow-soft transition-all duration-200 hover:bg-earth-800 hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-earth-500 focus:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+
+  .btn-whatsapp {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-[#1f7a4c] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:bg-[#18633d] hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-[#1f7a4c] focus:ring-offset-2;
+  }
+
+  .card-surface {
+    @apply rounded-2xl border border-earth-200/70 bg-white shadow-card transition-all duration-300;
+  }
+
+  .badge-soft {
+    @apply inline-flex items-center gap-1.5 rounded-full bg-forest-100/90 px-3 py-1 text-xs font-semibold text-forest-800;
+  }
+
+  .badge-earth {
+    @apply inline-flex items-center gap-1.5 rounded-full bg-cream-200 px-3 py-1 text-xs font-semibold text-earth-800;
+  }
+
+  .badge-placeholder {
+    @apply inline-flex items-center gap-1 rounded-full border border-amber-300/80 bg-amber-50 px-2.5 py-0.5 text-[11px] font-medium text-amber-900;
+  }
+
+  .input-field {
+    @apply w-full rounded-xl border border-earth-200 bg-white px-4 py-2.5 text-sm text-earth-950 placeholder:text-earth-400 transition focus:border-forest-600 focus:outline-none focus:ring-2 focus:ring-forest-600/15;
+  }
+
+  .label-field {
+    @apply mb-1.5 block text-sm font-medium text-earth-900;
+  }
+
+  .section-eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-forest-700;
+  }
+}
+
+/* Smooth reveal animation */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-delay-100 {
+  animation-delay: 100ms;
+}
+
+.animate-delay-200 {
+  animation-delay: 200ms;
+}
+
+.animate-delay-300 {
+  animation-delay: 300ms;
+}
+
+/* Subtle organic grain divider */
+.bg-nature-pattern {
+  background-image: radial-gradient(circle at 1px 1px, rgba(48, 81, 59, 0.08) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Masonry grid support */
+.masonry-columns {
+  column-count: 1;
+  column-gap: 1.25rem;
+}
+@media (min-width: 640px) {
+  .masonry-columns {
+    column-count: 2;
+  }
+}
+@media (min-width: 1024px) {
+  .masonry-columns {
+    column-count: 3;
+  }
+}
+.masonry-item {
+  break-inside: avoid;
+  margin-bottom: 1.25rem;
+}
